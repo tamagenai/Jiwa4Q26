@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>じわじわ身につく中国語｜第15課〜第20課 学習アプリ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
+</head>
+<body class="mode-kaiwa">
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/img/beibei.jpg" alt="じわパン 贝贝" class="brand-mascot" id="brandMascot" />
+        <div>
+          <div class="brand-title">じわじわ身につく中国語</div>
+          <div class="brand-sub" id="brandModeLabel">会話篇 第15課 学習アプリ（第15〜20課対応）</div>
+        </div>
+      </div>
+
+      <!-- 会話篇 ⇔ 文法篇 シームレス相互切替 -->
+      <div class="mode-switch" role="group" aria-label="教材モード切替">
+        <button type="button" class="mode-btn active-kaiwa" id="btnModeKaiwa" data-mode="kaiwa">
+          📗 会話篇
+        </button>
+        <button type="button" class="mode-btn" id="btnModeBunpo" data-mode="bunpo">
+          📘 文法篇
+        </button>
+      </div>
+
+      <div class="topbar-tools">
+        <div class="speed-control" title="音声再生速度">
+          <button type="button" data-rate="0.75">0.75x</button>
+          <button type="button" data-rate="1" class="active">1.0x</button>
+          <button type="button" data-rate="1.25">1.25x</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnStopAudio" title="音声停止">⏹ 停止</button>
+        <div class="stamp-pill" id="stampCounter">🐼 スタンプ 0 / 6</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 第15課〜第20課 課セレクター -->
+    <nav class="lesson-switcher" id="lessonSwitcher" aria-label="課の切り替え（第15課〜第20課）"></nav>
+
+    <!-- Lesson Hero -->
+    <section class="lesson-hero">
+      <div>
+        <span class="hero-badge" id="heroBadge">会話篇 第 15 课（Dì shí wǔ kè）</span>
+        <h1 class="hero-zh zh" id="heroTitleZh">那些学生在干什么？</h1>
+        <p class="hero-py py" id="heroTitlePy">Nàxiē xuésheng zài gàn shénme?</p>
+        <p class="hero-ja" id="heroTitleJa">あれらの学生達は何をしていますか</p>
+      </div>
+      <div class="hero-mascots">
+        <img src="assets/img/beibei.jpg" alt="贝贝" title="じわパン 贝贝 Bèibei" />
+        <img src="assets/img/jiajia.jpg" alt="加加" title="じわパン 加加 Jiājia" />
+      </div>
+    </section>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-tab="kaiwa" role="tab" aria-selected="true">
+        📖 会話篇（本文・リンク）<span class="tab-check" id="chk-kaiwa"></span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="bunpo" role="tab" aria-selected="false">
+        📘 文法篇（ポイント・即トレ）<span class="tab-check" id="chk-bunpo"></span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="pictures" role="tab" aria-selected="false">
+        🖼️ 授業で見せる絵<span class="tab-check" id="chk-pictures"></span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="pairwork" role="tab" aria-selected="false">
+        🤝 ペアワーク A/B<span class="tab-check" id="chk-pairwork"></span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="speaking" role="tab" aria-selected="false">
+        🎤 台本で話す<span class="tab-check" id="chk-speaking"></span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="vocabai" role="tab" aria-selected="false">
+        🃏 単語・AI TODO<span class="tab-check" id="chk-vocabai"></span>
+      </button>
+    </nav>
+
+    <!-- ==================== PANEL 1: 会話篇 ==================== -->
+    <section id="panel-kaiwa" class="panel active">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggleKaiwaPy" checked /> ピンイン表示
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggleKaiwaJa" checked /> 日本語訳表示
+          </label>
+        </div>
+        <div class="toolbar-group">
+          <span style="font-size:0.8rem;color:var(--text-sub);">💡 セリフを押すと読み上げ／青い文法タグを押すと<strong>文法篇</strong>へジャンプ</span>
+        </div>
+      </div>
+      <div id="kaiwaContent"></div>
+    </section>
+
+    <!-- ==================== PANEL 2: 文法篇 ==================== -->
+    <section id="panel-bunpo" class="panel">
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggleBunpoPy" checked /> ピンイン表示
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggleBunpoJa" checked /> 日本語訳表示
+          </label>
+        </div>
+        <div class="toolbar-group">
+          <span style="font-size:0.8rem;color:var(--text-sub);">💡 緑の会話タグを押すと<strong>会話篇</strong>の該当セリフへ戻れます</span>
+        </div>
+      </div>
+      <div id="bunpoContent"></div>
+    </section>
+
+    <!-- ==================== PANEL 3: 授業で見せる絵 ==================== -->
+    <section id="panel-pictures" class="panel">
+      <div class="picture-stage" id="pictureStage">
+        <div class="card-header" style="margin-bottom:12px;">
+          <div>
+            <h2 class="card-title">🖼️ 授業で見せる絵（プロジェクター投影モード）</h2>
+            <p class="card-subtitle">プロジェクターや大画面に映して指さしながら質問できます。カードを押すと中国語・ピンイン・意味が出て読み上げます。</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnFullscreenPic">⛶ 全画面で映す</button>
+        </div>
+
+        <div class="toolbar" style="margin-bottom:10px;">
+          <div class="toolbar-group">
+            <select id="picCategoryFilter" class="btn btn-sm" aria-label="カテゴリ絞り込み"></select>
+            <select id="picCountSelect" class="btn btn-sm" aria-label="表示枚数">
+              <option value="6" selected>表示数：6枚</option>
+              <option value="4">表示数：4枚</option>
+              <option value="8">表示数：8枚</option>
+              <option value="all">表示数：すべて</option>
+            </select>
+            <button type="button" class="btn btn-sm" id="btnPicShuffle">🔀 ならべかえる</button>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="btnPicShowAll">👁️ 全部見せる</button>
+            <button type="button" class="btn btn-sm" id="btnPicHideAll">🙈 全部かくす</button>
+            <label class="toggle-chip">
+              <input type="checkbox" id="togglePicSpeak" checked /> 押したら読み上げる
+            </label>
+          </div>
+        </div>
+
+        <div class="picture-grid" id="pictureGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 4: ペアワーク A/B ==================== -->
+    <section id="panel-pairwork" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🤝 教室TODO：スマホ対応 ペアワーク A／Bカード</h2>
+            <p class="card-subtitle">隣の席の人とA役・B役を選び、相手の画面を見ずに中国語でやり取りして情報を完成させましょう。</p>
+          </div>
+          <div class="toolbar-group" id="pwTaskButtons">
+            <button type="button" class="btn btn-sm btn-primary" data-pw="pw1" id="btnPw1">① タスク1</button>
+            <button type="button" class="btn btn-sm" data-pw="pw2" id="btnPw2">② タスク2</button>
+          </div>
+        </div>
+
+        <div class="role-selector" id="pwRoleSelector">
+          <button type="button" class="role-card-btn active-a" data-role="A">
+            <div style="font-weight:800;color:#b85319;">🅰️ A役カードを開く</div>
+            <div style="font-size:0.78rem;color:var(--text-sub);margin-top:3px;">Aさんの持っている情報だけ表示</div>
+          </button>
+          <button type="button" class="role-card-btn" data-role="B">
+            <div style="font-weight:800;color:#1e4e8c;">🅱️ B役カードを開く</div>
+            <div style="font-size:0.78rem;color:var(--text-sub);margin-top:3px;">Bさんの持っている情報だけ表示</div>
+          </button>
+          <button type="button" class="role-card-btn" data-role="ALL">
+            <div style="font-weight:800;color:#1f6141;">👀 答え合わせ（全表示）</div>
+            <div style="font-size:0.78rem;color:var(--text-sub);margin-top:3px;">やり取り終了後に2人で確認</div>
+          </button>
+        </div>
+
+        <div id="pairWorkContent"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 5: 台本で話す ==================== -->
+    <section id="panel-speaking" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🎤 台本で話す（3段階スキャフォールディング＆発音チェック）</h2>
+            <p class="card-subtitle">声に出して発音すると、ブラウザの音声認識で文字ごとに色分け診断し、聞こえ方のズレをピンインで教えます。</p>
+          </div>
+        </div>
+
+        <div class="toolbar" style="margin-bottom:14px;">
+          <div class="toolbar-group">
+            <strong style="font-size:0.84rem;">場面：</strong>
+            <select id="speakSceneSelect" class="btn btn-sm"></select>
+            <strong style="font-size:0.84rem;margin-left:6px;">担当役：</strong>
+            <select id="speakRoleSelect" class="btn btn-sm"></select>
+          </div>
+          <div class="level-pills" id="speakLevelPills">
+            <button type="button" class="level-pill active" data-level="1">Lv.1 見て言う</button>
+            <button type="button" class="level-pill" data-level="2">Lv.2 拼音なし</button>
+            <button type="button" class="level-pill" data-level="3">Lv.3 日本語だけ</button>
+          </div>
+        </div>
+
+        <div id="speechSupportNotice"></div>
+        <div id="speakingList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL 6: 単語・AI TODO・ふりかえり ==================== -->
+    <section id="panel-vocabai" class="panel">
+      <!-- 4語チャンク単語学習 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="vocabCardTitle">🃏 4語チャンク単語学習</h2>
+            <p class="card-subtitle">4語ずつの小さなステップで「おぼえる → 確認テスト」をクリアしましょう。単語カードを押すと発音します。</p>
+          </div>
+          <div class="toolbar-group" id="vocabTrackButtons"></div>
+        </div>
+
+        <div class="step-chips" id="vocabStepChips"></div>
+        <div class="toolbar" style="margin-bottom:12px;">
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm btn-primary" id="btnVocabStudy">📚 カードでおぼえる</button>
+            <button type="button" class="btn btn-sm" id="btnVocabQuiz">✏️ 4語チェックテスト</button>
+          </div>
+          <span id="vocabProgressLabel" style="font-size:0.82rem;font-weight:700;color:var(--primary-dark);"></span>
+        </div>
+        <div id="vocabStage"></div>
+      </div>
+
+      <!-- AI TODO（API費ゼロ：プロンプト・コピー方式） -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🤖 AI TODO（API費ゼロ：プロンプト自動生成）</h2>
+            <p class="card-subtitle">各課の文法・語彙条件を埋め込んだプロンプトを1クリックでコピーし、ChatGPT / Gemini に貼り付けて練習できます。</p>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm btn-primary" id="btnAiRoleplay">💬 AIロールプレイ用</button>
+            <button type="button" class="btn btn-sm" id="btnAiEssay">✍️ ミニスピーチ添削用</button>
+          </div>
+        </div>
+        <div id="aiTodoContent"></div>
+      </div>
+
+      <!-- Can-Do 自己評価 & 不明点メモ -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📝 ふりかえり：Can-Do 自己評価＆不明点メモ</h2>
+            <p class="card-subtitle">学習記録は課ごとに自動保存されます。下のボタンで先生・大学LMS提出用のまとめテキストをコピーできます。</p>
+          </div>
+          <img src="assets/img/panda_fan.jpg" alt="じわパン" style="width:52px;height:52px;object-fit:contain;" />
+        </div>
+        <div id="canDoContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    『じわじわ身につく中国語』第15課〜第20課 学習アプリ（静的HTML/JS版）<br />
+    サーバー不要・GitHub Pages／大学LMS対応・URL直接指定（<code>?lesson=15</code>〜<code>?lesson=20</code>）対応<br />
+    <a href="teacher_exam.html" style="display:inline-block;margin-top:8px;color:var(--text-sub);font-size:0.76rem;text-decoration:underline;">🔐 先生用：小テスト・試験自動作成ツール（PDF印刷・Word出力）</a>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data_l15.js?v=3"></script>
+  <script src="js/data_l16.js?v=3"></script>
+  <script src="js/data_l17.js?v=3"></script>
+  <script src="js/data_l18.js?v=3"></script>
+  <script src="js/data_l19.js?v=3"></script>
+  <script src="js/data_l20.js?v=3"></script>
+  <script src="js/illustrations.js?v=3"></script>
+  <script src="js/illustrations_l16_20.js?v=3"></script>
+  <script src="js/voice.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>
