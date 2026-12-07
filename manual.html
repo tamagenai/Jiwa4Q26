@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>使い方マニュアル（学生・先生向け）｜じわじわ身につく中国語</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <style>
+    .manual-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .manual-tab-btn {
+      flex: 1;
+      min-width: 200px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .manual-tab-btn.active-student {
+      background: #2a7f56;
+      border-color: #2a7f56;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(42, 127, 86, 0.25);
+    }
+    .manual-tab-btn.active-teacher {
+      background: #2b6cb0;
+      border-color: #2b6cb0;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(43, 108, 176, 0.25);
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .step-card {
+      background: #fafaf8;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--text-sub);
+    }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+    .guide-table th,
+    .guide-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .guide-table th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      width: 24%;
+    }
+    .faq-item {
+      border-bottom: 1px dashed var(--border);
+      padding: 10px 0;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-q {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+    .faq-a {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+    .url-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: monospace;
+      font-size: 0.88rem;
+      word-break: break-all;
+      margin: 6px 0;
+    }
+    .template-box {
+      width: 100%;
+      min-height: 175px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    @media print {
+      body {
+        background: #fff !important;
+        background-image: none !important;
+      }
+      .topbar,
+      .manual-tabs,
+      .no-print,
+      .footer,
+      .toast {
+        display: none !important;
+      }
+      .container {
+        max-width: none;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body class="mode-kaiwa">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/img/beibei.jpg" alt="じわパン 贝贝" class="brand-mascot" id="manualMascot" />
+        <div>
+          <div class="brand-title">じわじわ身につく中国語｜使い方マニュアル</div>
+          <div class="brand-sub">はじめて使う学生のみなさん・先生方向けガイド（第15〜20課）</div>
+        </div>
+      </div>
+      <div class="topbar-tools">
+        <button type="button" class="btn btn-sm btn-primary" id="btnPrintManual">🖨️ このページを印刷 / PDF保存</button>
+        <a href="index.html" class="btn btn-sm" style="text-decoration:none;">📖 学習アプリへ</a>
+        <a href="teacher_exam.html" class="btn btn-sm" style="text-decoration:none;">📝 先生用テスト作成へ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 学生向け / 先生向け 切替 -->
+    <div class="manual-tabs no-print">
+      <button type="button" class="manual-tab-btn active-student" id="tabStudent">
+        🎓 学生のみなさん向けガイド
+      </button>
+      <button type="button" class="manual-tab-btn" id="tabTeacher">
+        👩‍🏫 先生方向けガイド（授業活用・試験作成）
+      </button>
+    </div>
+
+    <!-- ==================== 学生向けマニュアル ==================== -->
+    <section id="secStudent">
+      <div class="lesson-hero">
+        <div>
+          <span class="hero-badge">🎓 学生向け クイックガイド</span>
+          <h1 class="hero-zh" style="font-size:1.45rem;">『じわじわ身につく中国語』Webアプリの使い方</h1>
+          <p class="hero-ja">アカウント登録・ログインは不要です。スマホ・タブレット・PCのブラウザからすぐ使えます。</p>
+        </div>
+        <div class="hero-mascots">
+          <img src="assets/img/beibei.jpg" alt="贝贝" />
+          <img src="assets/img/jiajia.jpg" alt="加加" />
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🚀 まずはじめに（初回30秒セットアップ）</h2>
+        </div>
+        <div class="url-box">
+          学習アプリURL：<strong>https://tamagenai.github.io/Jiwa4Q26/</strong>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <span class="step-num">STEP 1</span>
+            <h3>スマホのホーム画面に追加</h3>
+            <p><strong>iPhone（Safari）</strong>：画面下の「□↑」→「ホーム画面に追加」<br/><strong>Android（Chrome）</strong>：右上の「⋮」→「ホーム画面に追加」</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 2</span>
+            <h3>勉強する課を選ぶ</h3>
+            <p>画面上部の<strong>「第15課」〜「第20課」</strong>ボタンをタップするだけで切り替えられます。進捗スタンプも課ごとに自動保存されます。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 3</span>
+            <h3>音声スピードを調整</h3>
+            <p>右上の<strong>「0.75x / 1.0x / 1.25x」</strong>で音声の速さを変えられます。最初は0.75xでゆっくり聴くのもおすすめです。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧭 毎週のおすすめ学習サイクル（予習 → 授業 → 復習）</h2>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <span class="step-num">🏠 授業の前（5分）</span>
+            <h3>単語カード＆会話音声</h3>
+            <p>「🃏 単語・AI TODO」の4語カードで発音を確認し、「📖 会話篇」の公式Trackを1〜2回聴いておきます。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">🏫 授業中</span>
+            <h3>絵カード＆ペアワーク</h3>
+            <p>先生のスクリーンと一緒に発音練習し、隣の席の人とスマホの「🤝 ペアワーク A/B」で会話練習します。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">🌙 授業の後（10分）</span>
+            <h3>発音チェック＆AI練習</h3>
+            <p>「🎤 台本で話す」で声に出して練習し、最後に「Can-Doふりかえり」をコピーしてLMSへ提出しましょう。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">📱 6つのタブの詳しい使い方</h2>
+        </div>
+        <table class="guide-table">
+          <tbody>
+            <tr>
+              <th>📖 会話篇<br/>（本文・リンク）</th>
+              <td>
+                ・<strong>「🔊 Track 〇〇」</strong>で教科書の公式音声が流れます。セリフ1文をタップしても音声が出ます。<br/>
+                ・ピンイン・日本語訳の表示ON/OFFができます。<br/>
+                ・セリフ下の<strong>青い文法タグ（例：📘 文法篇：進行表現 →）</strong>を押すと、対応する文法解説へ一気に移動できます。<br/>
+                ・第20課の下部には<strong>番外篇（日本のお正月／中国の春節）</strong>の音声付き読み物も入っています。
+              </td>
+            </tr>
+            <tr>
+              <th>📘 文法篇<br/>（ポイント・即トレ）</th>
+              <td>
+                ・公式と例文（タップで音声再生）を確認できます。<br/>
+                ・【即トレ】は自分で訳を考えてから<strong>「💡 答え・解説を見る」</strong>を押して確認しましょう。<br/>
+                ・<strong>緑のボタン（← 会話一：〜）</strong>を押すと、会話篇の該当セリフへ戻れます。
+              </td>
+            </tr>
+            <tr>
+              <th>🖼️ 授業で見せる絵</th>
+              <td>
+                ・イラストだけを見て、中国語がパッと言えるか練習するカードです。<br/>
+                ・カードを押すと<strong>簡体字・ピンイン・意味</strong>が出て読み上げます。
+              </td>
+            </tr>
+            <tr>
+              <th>🤝 ペアワーク A/B</th>
+              <td>
+                ・隣の席の人と<strong>「🅰️ A役」「🅱️ B役」</strong>に分かれます。<br/>
+                ・黄色の<strong>「？ 相手に中国語で聞こう」</strong>欄を、相手の画面を見ずに中国語で質問して埋め、最後に「👀 答え合わせ」で確認します。
+              </td>
+            </tr>
+            <tr>
+              <th>🎤 台本で話す</th>
+              <td>
+                ・担当する役を選び、<strong>Lv.1（見て言う）→ Lv.2（拼音なし）→ Lv.3（日本語だけ）</strong>の3段階で練習します。<br/>
+                ・<strong>「🎤 声でチェック」</strong>を押して話すと、正解の文字が<span class="char-ok">緑</span>、ズレた文字が<span class="char-ng">赤</span>になり、どう聞こえたかピンインでアドバイスします（75点以上で★クリア！）。
+              </td>
+            </tr>
+            <tr>
+              <th>🃏 単語・AI TODO</th>
+              <td>
+                ・<strong>4語チャンク単語</strong>：4語ずつおぼえて4択テスト（全問正解でステップクリア）。<br/>
+                ・<strong>AI TODO</strong>：「📋 プロンプトをコピー」を押して Gemini や ChatGPT に貼るだけで、会話練習や作文添削ができます。<br/>
+                ・<strong>Can-Doふりかえり</strong>：自己評価と不明点メモを入力し、「📤 先生・LMS提出用まとめをコピー」で提出できます。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">❓ よくある質問（困ったときは）</h2>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. iPhoneで音が出ません。</div>
+          <p class="faq-a">A. 本体の消音スイッチ（マナーモード）を解除するかイヤホンをつなぎ、画面上の「🔊」ボタンを1回タップしてください。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 「🎤 声でチェック」でマイクが反応しません。</div>
+          <p class="faq-a">A. <strong>Google Chrome</strong> または <strong>Microsoft Edge</strong> のご利用をおすすめします。マイクの使用許可を求められたら「許可」を選んでください。声が出せない場所では「⌨️ 模擬チェック」も使えます。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 学習スタンプはどこに保存されますか？</div>
+          <p class="faq-a">A. お使いのスマホ・PCのブラウザ内に自動保存されます（別の端末には引き継がれません）。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. AI TODOを使うときの注意はありますか？</div>
+          <p class="faq-a">A. ChatGPTやGeminiなどの外部AIに貼り付ける際、<strong>氏名・学籍番号などの個人情報は入力しないでください</strong>。</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 先生向けマニュアル ==================== -->
+    <section id="secTeacher" style="display:none;">
+      <div class="lesson-hero">
+        <div>
+          <span class="hero-badge">👩‍🏫 先生方向け 授業活用＆試験作成ガイド</span>
+          <h1 class="hero-zh" style="font-size:1.45rem;">授業進行・プロジェクター投影・小テスト自動作成の手引き</h1>
+          <p class="hero-ja">サーバー管理やログイン設定は一切不要。URLを共有するだけで今すぐ授業に導入できます。</p>
+        </div>
+        <div class="hero-mascots">
+          <img src="assets/img/jiajia.jpg" alt="加加" />
+          <img src="assets/img/panda_fan.jpg" alt="じわパン" />
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🔗 2つのURLの使い分け</h2>
+        </div>
+        <table class="guide-table">
+          <tbody>
+            <tr>
+              <th>学生配布・授業投影用</th>
+              <td>
+                <div class="url-box">https://tamagenai.github.io/Jiwa4Q26/</div>
+                特定の課を直接開かせたい場合は末尾に <code>?lesson=15</code> 〜 <code>?lesson=20</code> を付けます。<br/>
+                例：第16課 → <code>https://tamagenai.github.io/Jiwa4Q26/?lesson=16</code>
+              </td>
+            </tr>
+            <tr>
+              <th>先生専用<br/>小テスト・試験作成</th>
+              <td>
+                <div class="url-box">https://tamagenai.github.io/Jiwa4Q26/teacher_exam.html</div>
+                先生のPCでブックマークしてください。範囲と形式を選ぶだけで問題用紙・模範解答をPDF/Word出力できます。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏫 90分授業での活用フロー例</h2>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <span class="step-num">導入（5〜10分）</span>
+            <h3>🖼️ 授業で見せる絵（全画面）</h3>
+            <p>プロジェクターに映し<strong>「⛶ 全画面で映す」</strong>＋<strong>「🙈 全部かくす」</strong>で絵だけ表示。学生を指名して答えさせたあと、カードをクリックすると文字と音声が出ます。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">解説（15〜20分）</span>
+            <h3>📖 会話篇 ⇔ 📘 文法篇</h3>
+            <p>公式音声（0.75xも可）で本文を確認し、セリフの<strong>青い文法タグ</strong>から文法解説へ瞬時に往復。【即トレ】は解答を閉じたまま口頭指名できます。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">活動（15分）</span>
+            <h3>🤝 ペアワーク A/B</h3>
+            <p>「左列はA役、右列はB役」と指示するだけ。紙の配布なしでインフォメーションギャップ会話（①表埋め・②ロールカード）を実施できます。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">課題回収</span>
+            <h3>📤 Can-Do＆不明点メモ</h3>
+            <p>学生がコピーしたふりかえり文を大学LMSで回収すれば、<strong>「次の授業の冒頭5分で解説すべき不明点」</strong>が一目でわかります。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">📝 先生用「小テスト・試験自動作成ツール」の操作手順</h2>
+        </div>
+        <ol style="line-height:1.9;font-size:0.9rem;padding-left:20px;margin:0;">
+          <li><strong>テスト名と出題範囲を選ぶ</strong>：左パネルでテスト見出しを入力し、出題したい課（第15〜20課）にチェックを入れます。</li>
+          <li><strong>出題形式・問数・配点を設定する</strong>：①単語(中→日)、②単語(日→中)、③ピンイン→簡体字、④文法穴埋め（語群ON/OFF可）、⑤語順並べ替え、⑥中文和訳（本文／文法例文の選択可）。合計点が100点になるよう自動計算されます。</li>
+          <li><strong>「🎲 問題を自動で組む（再生成）」をクリック</strong>：選択範囲から重複のない試験が瞬時に生成されます。</li>
+          <li><strong>1問ずつ微調整する</strong>：各問題のボタンで <strong>🔄 別問題へ差替</strong>・<strong>✏️ 問題文/解答の直接編集</strong>・<strong>🗑️ 削除</strong>・<strong>🔊 音声確認</strong> ができます。</li>
+          <li><strong>4形式で出力する</strong>：
+            <ul>
+              <li><strong>🖨️ 問題用紙（印刷/PDF）</strong>：A4印刷・PDF保存（設定パネルと解答は自動で隠れます）</li>
+              <li><strong>✅ 模範解答（印刷/PDF）</strong>：赤字の解答＋出典課番号入りの先生用シート</li>
+              <li><strong>📄 Word出力（問題／解答付）</strong>：<code>.doc</code> をダウンロードしてMicrosoft Wordで自由に追記・整形</li>
+            </ul>
+          </li>
+          <li><strong>教室での聞き取りテスト</strong>：画面下部の「選択範囲の公式音声トラック」からそのままMP3を再生できます。</li>
+        </ol>
+      </article>
+
+      <article class="card no-print">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📋 そのまま使える！学生配布用・案内文テンプレート</h2>
+            <p class="card-subtitle">大学LMSのお知らせやシラバスにそのままコピー＆ペーストしてお使いいただけます。</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnCopyTemplate">📋 案内文をコピー</button>
+        </div>
+        <textarea id="studentNoticeTemplate" class="template-box" readonly>【『じわじわ身につく中国語』Webアプリのご案内（第15課〜第20課）】
+
+授業（第15課〜第20課）では、スマホ・PCで使える専用学習Webアプリを活用します。
+登録やログインは不要です。まずは下記URLを開き、スマホの「ホーム画面に追加」をしておいてください。
+
+▼ 学習アプリURL
+https://tamagenai.github.io/Jiwa4Q26/
+
+【毎週の進め方】
+1. 授業前（予習）：「単語・AI TODO」の4語カードと、「会話篇」の音声を聴いておく。
+2. 授業中：スマホで「ペアワーク A/B」を使います。充電して持参してください。
+3. 授業後（復習）：「台本で話す（発音チェック）」で声に出して練習し、最後に「ふりかえり（Can-Do）」の提出用まとめをコピーしてLMSへ提出してください。
+
+※ 音声チェック（マイク機能）を使う場合は Chrome または Edge をおすすめします。
+※ AI機能を使う際、氏名や学籍番号などの個人情報は入力しないでください。</textarea>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    『じわじわ身につく中国語』第15課〜第20課 Webアプリ 使用手引きマニュアル
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const tabStudent = document.getElementById("tabStudent");
+      const tabTeacher = document.getElementById("tabTeacher");
+      const secStudent = document.getElementById("secStudent");
+      const secTeacher = document.getElementById("secTeacher");
+      const mascot = document.getElementById("manualMascot");
+      const toast = document.getElementById("toast");
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+
+      function setRole(role) {
+        const isTeacher = role === "teacher";
+        secStudent.style.display = isTeacher ? "none" : "block";
+        secTeacher.style.display = isTeacher ? "block" : "none";
+        document.body.classList.toggle("mode-bunpo", isTeacher);
+        document.body.classList.toggle("mode-kaiwa", !isTeacher);
+        tabStudent.classList.toggle("active-student", !isTeacher);
+        tabTeacher.classList.toggle("active-teacher", isTeacher);
+        mascot.src = isTeacher ? "assets/img/jiajia.jpg" : "assets/img/beibei.jpg";
+      }
+
+      tabStudent.addEventListener("click", () => setRole("student"));
+      tabTeacher.addEventListener("click", () => setRole("teacher"));
+      document.getElementById("btnPrintManual").addEventListener("click", () => window.print());
+
+      document.getElementById("btnCopyTemplate").addEventListener("click", () => {
+        const el = document.getElementById("studentNoticeTemplate");
+        navigator.clipboard
+          .writeText(el.value)
+          .then(() => showToast("📋 学生配布用の案内文をコピーしました！"))
+          .catch(() => {
+            el.select();
+            document.execCommand("copy");
+            showToast("📋 コピーしました");
+          });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("for") === "teacher" || params.get("for") === "t") {
+        setRole("teacher");
+      }
+    })();
+  </script>
+</body>
+</html>
