@@ -25,6 +25,7 @@
   let currentTab = "kaiwa";
   let currentPictures = [];
   let revealedPicIds = new Set();
+  let currentPicSingleIdx = 0;
   let currentPwId = "pw1";
   let currentPwRole = "A";
   let speakLevel = 1;
@@ -470,12 +471,25 @@
       .map((c) => `<option value="${escapeHtml(c.value)}">${escapeHtml(c.label)}</option>`)
       .join("");
     sel.value = "all";
+    currentPicSingleIdx = 0;
+  }
+
+  function getCategoryPictures() {
+    const cat = document.getElementById("picCategoryFilter").value;
+    return cat === "all" ? [...currentPictures] : currentPictures.filter((p) => p.category === cat);
   }
 
   function getFilteredPictures() {
-    const cat = document.getElementById("picCategoryFilter").value;
     const countVal = document.getElementById("picCountSelect").value;
-    let list = cat === "all" ? [...currentPictures] : currentPictures.filter((p) => p.category === cat);
+    let list = getCategoryPictures();
+    if (countVal === "1" || countVal === "2") {
+      if (!list.length) return [];
+      const pageSize = Number(countVal);
+      const totalPages = Math.ceil(list.length / pageSize);
+      currentPicSingleIdx = ((currentPicSingleIdx % totalPages) + totalPages) % totalPages;
+      const start = currentPicSingleIdx * pageSize;
+      return list.slice(start, start + pageSize);
+    }
     if (countVal !== "all") {
       list = list.slice(0, Number(countVal));
     }
@@ -484,7 +498,27 @@
 
   function renderPictures() {
     const grid = document.getElementById("pictureGrid");
+    const countVal = document.getElementById("picCountSelect").value;
+    const isSingle = countVal === "1";
+    const isPair = countVal === "2";
+    const isPaged = isSingle || isPair;
+    const fullCatList = getCategoryPictures();
     const list = getFilteredPictures();
+
+    grid.classList.toggle("single-mode", isSingle);
+    grid.classList.toggle("pair-mode", isPair);
+    const nav = document.getElementById("picSingleNav");
+    const counter = document.getElementById("picSingleCounter");
+    if (nav) {
+      nav.style.display = isPaged && fullCatList.length > 0 ? "flex" : "none";
+      if (counter && fullCatList.length > 0) {
+        const pageSize = Number(countVal);
+        const start = currentPicSingleIdx * pageSize + 1;
+        const end = Math.min(fullCatList.length, start + list.length - 1);
+        counter.textContent = start === end ? `${start} / ${fullCatList.length}` : `${start}〜${end} / ${fullCatList.length}`;
+      }
+    }
+
     grid.innerHTML = list
       .map((card) => {
         const isRev = revealedPicIds.has(card.id);
@@ -1228,13 +1262,55 @@ ${draft}
       }
       renderPictures();
     });
-    document.getElementById("picCategoryFilter").addEventListener("change", renderPictures);
-    document.getElementById("picCountSelect").addEventListener("change", renderPictures);
+    document.getElementById("picCategoryFilter").addEventListener("change", () => {
+      currentPicSingleIdx = 0;
+      renderPictures();
+    });
+    document.getElementById("picCountSelect").addEventListener("change", () => {
+      currentPicSingleIdx = 0;
+      renderPictures();
+    });
+    document.getElementById("btnPicPrev").addEventListener("click", () => {
+      currentPicSingleIdx--;
+      renderPictures();
+    });
+    document.getElementById("btnPicNext").addEventListener("click", () => {
+      currentPicSingleIdx++;
+      renderPictures();
+    });
+    document.addEventListener("keydown", (e) => {
+      const cv = document.getElementById("picCountSelect").value;
+      if (currentTab !== "pictures" || (cv !== "1" && cv !== "2")) return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        currentPicSingleIdx--;
+        renderPictures();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        currentPicSingleIdx++;
+        renderPictures();
+      } else if (e.key === " ") {
+        e.preventDefault();
+        const curList = getFilteredPictures();
+        if (!curList.length) return;
+        const allRev = curList.every((c) => revealedPicIds.has(c.id));
+        if (allRev) curList.forEach((c) => revealedPicIds.delete(c.id));
+        else {
+          curList.forEach((c) => revealedPicIds.add(c.id));
+          if (curList.length === 1 && document.getElementById("togglePicSpeak").checked) {
+            VOICE.speakZh(curList[0].zh);
+          }
+        }
+        renderPictures();
+      }
+    });
     document.getElementById("btnPicShuffle").addEventListener("click", () => {
       for (let i = currentPictures.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [currentPictures[i], currentPictures[j]] = [currentPictures[j], currentPictures[i]];
       }
+      currentPicSingleIdx = 0;
       renderPictures();
       showToast("🔀 カードをシャッフルしました");
     });
