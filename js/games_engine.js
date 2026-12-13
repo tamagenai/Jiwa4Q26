@@ -230,7 +230,24 @@
     if (gState.lessonNum !== num) resetForLesson(num);
 
     const g = gState.activeGame;
+    const canvasMeta = {
+      15: { title: "🏫 第15課 2D『那些学生在干什么？』案内ゲーム", sub: "進行表現（正在）・持続（着）・方向補語派生を聞き取ってボードへ案内！" },
+      16: { title: "🔍 第16課 2D『你看得懂吗？』可能補語仕分けゲーム", sub: "看得懂・来不及・做得完・买不起などの可能補語を聞き分けて案内！" },
+      17: { title: "🏮 第17課 2D『这里越来越有名了』人気スポット案内ゲーム", sub: "存現文（放着/坐着）・越来越・随着・二重目的語を聞き分けて案内！" },
+      18: { title: "❄️ 第18課 2D『今天比昨天冷』冬の天気・比較案内ゲーム", sub: "比較文（比）・同等比較（跟…一样）・冬服・一…就…を聞き分けて案内！" },
+      19: { title: "👏 第19課 2D『被・把構文』マスター案内ゲーム", sub: "受け身（被）・処置（把）・不是…而是…を聞き分けて仕分けよう！" },
+      20: { title: "🎓 第20課 2D『祝我们学业有成！』修了パーティー案内ゲーム", sub: "比喩（好像…一样）・使役（让/使）・祝福（祝…）を聞き分けて案内！" }
+    };
+    const cm = canvasMeta[num] || canvasMeta[15];
+
     container.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#f0fdf4,#eff6ff);border:2px solid #86efac;border-radius:16px;padding:14px 18px;margin-bottom:14px;">
+        <div>
+          <div style="font-weight:900;font-size:1.02rem;color:#14532d;">🌟 ${esc(cm.title)}</div>
+          <div style="font-size:0.84rem;color:#475569;margin-top:3px;">${esc(cm.sub)}（ドラッグ＆タップ・効果音・聞き取り優先モード搭載）</div>
+        </div>
+        <a href="game.html?lesson=${num}" class="btn btn-primary" style="text-decoration:none;white-space:nowrap;">🐼 2Dゲームを起動 →</a>
+      </div>
       <div class="game-switcher" role="tablist">
         <button type="button" class="game-tab-btn" data-jg="situation" aria-selected="${g === "situation"}">
           <strong>① 状況会話ミニゲーム</strong><br>
