@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
 </head>
 <body class="mode-kaiwa">
 
@@ -28,7 +28,7 @@
           📗 会話篇
         </button>
         <button type="button" class="mode-btn" id="btnModeBunpo" data-mode="bunpo">
-          📘 文法篇
+          📘 学習ポイント
         </button>
       </div>
 
@@ -39,7 +39,6 @@
           <button type="button" data-rate="1.25">1.25x</button>
         </div>
         <button type="button" class="btn btn-sm" id="btnStopAudio" title="音声停止">⏹ 停止</button>
-        <a href="manual.html" class="btn btn-sm" style="text-decoration:none;" title="使い方マニュアル">❓ 使い方</a>
         <div class="stamp-pill" id="stampCounter">🐼 スタンプ 0 / 6</div>
       </div>
     </div>
@@ -63,25 +62,44 @@
       </div>
     </section>
 
-    <!-- Main Navigation Tabs -->
+    <!-- 3-Step Learning Bar -->
+    <nav class="step-phase-bar" id="stepPhaseBar" role="tablist" aria-label="3ステップ学習">
+      <button type="button" class="step-phase-btn" data-step="p1" role="tab" aria-selected="true">
+        <span class="sp-title">📘 ① 授業の前（予習ステップ）</span>
+        <span class="sp-desc">会話篇・学習ポイント</span>
+      </button>
+      <button type="button" class="step-phase-btn" data-step="p2" role="tab" aria-selected="false">
+        <span class="sp-title">🏫 ② 授業中（教室アクティビティ）</span>
+        <span class="sp-desc">見せる絵(1/2枚)・ペアワーク・演習ゲーム3種</span>
+      </button>
+      <button type="button" class="step-phase-btn" data-step="p3" role="tab" aria-selected="false">
+        <span class="sp-title">🌙 ③ 授業の後（復習・AI・提出）</span>
+        <span class="sp-desc">台本スピーキング・単語・AI練習・LMS提出</span>
+      </button>
+    </nav>
+
+    <!-- Main Navigation Sub-Tabs -->
     <nav class="nav-tabs" role="tablist">
-      <button type="button" class="nav-tab active" data-tab="kaiwa" role="tab" aria-selected="true">
+      <button type="button" class="nav-tab active" data-tab="kaiwa" data-step="p1" role="tab" aria-selected="true">
         📖 会話篇（本文・リンク）<span class="tab-check" id="chk-kaiwa"></span>
       </button>
-      <button type="button" class="nav-tab" data-tab="bunpo" role="tab" aria-selected="false">
-        📘 文法篇（ポイント・即トレ）<span class="tab-check" id="chk-bunpo"></span>
+      <button type="button" class="nav-tab" data-tab="bunpo" data-step="p1" role="tab" aria-selected="false">
+        📘 学習ポイント（文法・即トレ）<span class="tab-check" id="chk-bunpo"></span>
       </button>
-      <button type="button" class="nav-tab" data-tab="pictures" role="tab" aria-selected="false">
+      <button type="button" class="nav-tab" data-tab="pictures" data-step="p2" role="tab" aria-selected="false">
         🖼️ 授業で見せる絵<span class="tab-check" id="chk-pictures"></span>
       </button>
-      <button type="button" class="nav-tab" data-tab="pairwork" role="tab" aria-selected="false">
+      <button type="button" class="nav-tab" data-tab="pairwork" data-step="p2" role="tab" aria-selected="false">
         🤝 ペアワーク A/B<span class="tab-check" id="chk-pairwork"></span>
       </button>
-      <button type="button" class="nav-tab" data-tab="speaking" role="tab" aria-selected="false">
+      <button type="button" class="nav-tab" data-tab="games" data-step="p2" role="tab" aria-selected="false">
+        🎮 演習ゲーム3種<span class="tab-check" id="chk-games"></span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="speaking" data-step="p3" role="tab" aria-selected="false">
         🎤 台本で話す<span class="tab-check" id="chk-speaking"></span>
       </button>
-      <button type="button" class="nav-tab" data-tab="vocabai" role="tab" aria-selected="false">
-        🃏 単語・AI TODO<span class="tab-check" id="chk-vocabai"></span>
+      <button type="button" class="nav-tab" data-tab="vocabai" data-step="p3" role="tab" aria-selected="false">
+        🃏 単語・AI練習・LMS提出<span class="tab-check" id="chk-vocabai"></span>
       </button>
     </nav>
 
@@ -97,7 +115,7 @@
           </label>
         </div>
         <div class="toolbar-group">
-          <span style="font-size:0.8rem;color:var(--text-sub);">💡 セリフを押すと読み上げ／青い文法タグを押すと<strong>文法篇</strong>へジャンプ</span>
+          <span style="font-size:0.8rem;color:var(--text-sub);">💡 セリフを押すと読み上げ／青い文法タグを押すと<strong>学習ポイント</strong>へジャンプ</span>
         </div>
       </div>
       <div id="kaiwaContent"></div>
@@ -197,6 +215,11 @@
       </div>
     </section>
 
+    <!-- ==================== PANEL 4B: 演習ゲーム3種 ==================== -->
+    <section id="panel-games" class="panel">
+      <div id="gamesContent"></div>
+    </section>
+
     <!-- ==================== PANEL 5: 台本で話す ==================== -->
     <section id="panel-speaking" class="panel">
       <div class="card">
@@ -249,11 +272,11 @@
         <div id="vocabStage"></div>
       </div>
 
-      <!-- AI TODO（API費ゼロ：プロンプト・コピー方式） -->
+      <!-- AI練習（プロンプト・コピー方式） -->
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">🤖 AI TODO（API費ゼロ：プロンプト自動生成）</h2>
+            <h2 class="card-title">🤖 AI練習（プロンプト自動生成）</h2>
             <p class="card-subtitle">各課の文法・語彙条件を埋め込んだプロンプトを1クリックでコピーし、ChatGPT / Gemini に貼り付けて練習できます。</p>
           </div>
           <div class="toolbar-group">
@@ -278,10 +301,10 @@
     </section>
   </main>
 
-  <footer class="footer">
-    『じわじわ身につく中国語』第15課〜第20課 学習アプリ（静的HTML/JS版）<br />
-    サーバー不要・GitHub Pages／大学LMS対応・URL直接指定（<code>?lesson=15</code>〜<code>?lesson=20</code>）対応<br />
-    <a href="teacher_exam.html" style="display:inline-block;margin-top:8px;color:var(--text-sub);font-size:0.76rem;text-decoration:underline;">🔐 先生用：小テスト・試験自動作成ツール（PDF印刷・Word出力）</a>
+  <footer class="footer" style="text-align:right;padding:16px 20px;">
+    <a href="manual.html" style="color:var(--primary-dark);font-weight:700;text-decoration:none;">🎓 学生向け使い方</a>
+    　｜　
+    <a href="manual.html?for=teacher" style="color:#2b6cb0;font-weight:700;text-decoration:none;">👩‍🏫 先生向けガイド</a>
   </footer>
 
   <div class="toast" id="toast"></div>
@@ -295,6 +318,7 @@
   <script src="js/illustrations.js?v=3"></script>
   <script src="js/illustrations_l16_20.js?v=3"></script>
   <script src="js/voice.js?v=3"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/games_engine.js?v=1"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

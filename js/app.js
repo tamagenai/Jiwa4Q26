@@ -211,6 +211,10 @@
     setupAiButtons();
     renderAiTodo();
     renderCanDo();
+    if (window.JiwajiwaGames) {
+      window.JiwajiwaGames.resetForLesson(num);
+      if (currentTab === "games") window.JiwajiwaGames.render();
+    }
 
     if (opts.notify) {
       showToast(`📖 第${num}課「${DATA.meta.titleZh}」に切り替えました`);
@@ -225,18 +229,39 @@
     document.getElementById("btnModeKaiwa").classList.toggle("active-kaiwa", !isBunpo);
     document.getElementById("btnModeBunpo").classList.toggle("active-bunpo", isBunpo);
     document.getElementById("brandModeLabel").textContent = isBunpo
-      ? `文法篇 第${currentLessonNum}課 学習ポイント・即トレ`
+      ? `第${currentLessonNum}課 学習ポイント・即トレ`
       : `会話篇 第${currentLessonNum}課 学習アプリ（第15〜20課）`;
     document.getElementById("heroBadge").textContent = isBunpo
-      ? `文法篇 ${DATA.meta.lessonLabel} 連動ポイント`
+      ? `学習ポイント ${DATA.meta.lessonLabel} 連動解説`
       : `会話篇 ${DATA.meta.lessonLabel}（${DATA.meta.lessonPinyin}）`;
     document.getElementById("brandMascot").src = isBunpo
       ? DATA.meta.mascots.jiajia
       : DATA.meta.mascots.beibei;
   }
 
+  const TAB_TO_STEP = {
+    kaiwa: "p1",
+    bunpo: "p1",
+    pictures: "p2",
+    pairwork: "p2",
+    games: "p2",
+    speaking: "p3",
+    vocabai: "p3"
+  };
+
+  function syncStepUI(stepId) {
+    document.querySelectorAll(".step-phase-btn").forEach((b) => {
+      b.setAttribute("aria-selected", b.dataset.step === stepId ? "true" : "false");
+    });
+    document.querySelectorAll(".nav-tab").forEach((b) => {
+      b.classList.toggle("step-hidden", b.dataset.step && b.dataset.step !== stepId);
+    });
+  }
+
   function switchTab(tabId) {
     currentTab = tabId;
+    const stepId = TAB_TO_STEP[tabId] || "p1";
+    syncStepUI(stepId);
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       const isActive = btn.dataset.tab === tabId;
       btn.classList.toggle("active", isActive);
@@ -247,13 +272,15 @@
     });
     if (tabId === "bunpo") {
       setBookMode("bunpo");
-      earnStamp("bunpo", `第${currentLessonNum}課の文法篇を確認しました`);
+      earnStamp("bunpo", `第${currentLessonNum}課の学習ポイントを確認しました`);
     } else if (tabId === "kaiwa") {
       setBookMode("kaiwa");
     } else if (tabId === "pictures") {
       earnStamp("pictures", "授業で見せる絵を開きました");
     } else if (tabId === "pairwork") {
       earnStamp("pairwork", "ペアワークを開きました");
+    } else if (tabId === "games" && window.JiwajiwaGames) {
+      window.JiwajiwaGames.render();
     }
   }
 
@@ -265,7 +292,7 @@
       target.classList.remove("highlight-jump");
       void target.offsetWidth;
       target.classList.add("highlight-jump");
-      showToast("📘 文法篇の該当ポイントへ移動しました");
+      showToast("📘 学習ポイントの該当解説へ移動しました");
     }
   }
 
@@ -293,7 +320,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">${escapeHtml(dlg.title)}（${escapeHtml(dlg.scene)}）</h2>
-              <p class="card-subtitle">セリフをタップすると1文ずつ発音します。青いバッジから文法篇へ直接ジャンプできます。</p>
+              <p class="card-subtitle">セリフをタップすると1文ずつ発音します。青いバッジから学習ポイントへ直接ジャンプできます。</p>
             </div>
             <div class="toolbar-group">
               <button type="button" class="btn btn-audio" data-track="${dlg.audioTrack}">🔊 ${escapeHtml(dlg.audioLabel)}</button>
@@ -308,7 +335,7 @@
                   .map((gid) => {
                     const g = gMap[gid];
                     if (!g) return "";
-                    return `<button type="button" class="grammar-pill" data-jump-grammar="${gid}">📘 文法篇：${escapeHtml(g.shortTag)} →</button>`;
+                    return `<button type="button" class="grammar-pill" data-jump-grammar="${gid}">📘 学習ポイント：${escapeHtml(g.shortTag)} →</button>`;
                   })
                   .join("");
                 return `
@@ -1168,6 +1195,15 @@ ${draft}
       if (num && num !== currentLessonNum) loadLesson(num, { notify: true });
     });
 
+    // 3ステップバー
+    document.querySelectorAll(".step-phase-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const st = btn.dataset.step;
+        const firstTab = st === "p1" ? "kaiwa" : st === "p2" ? "pictures" : "speaking";
+        switchTab(firstTab);
+      });
+    });
+
     // ヘッダー
     document.getElementById("btnModeKaiwa").addEventListener("click", () => switchTab("kaiwa"));
     document.getElementById("btnModeBunpo").addEventListener("click", () => switchTab("bunpo"));
@@ -1498,7 +1534,18 @@ ${draft}
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    if (window.JiwajiwaGames) {
+      window.JiwajiwaGames.init({
+        getData: () => DATA,
+        getLessonNum: () => currentLessonNum,
+        getSvgs: () => SVGS,
+        getVoice: () => VOICE,
+        onToast: showToast,
+        onEarnGameStamp: () => earnStamp("pairwork", `第${currentLessonNum}課の演習ゲームをクリアしました`)
+      });
+    }
     bindAllEventsOnce();
     loadLesson(currentLessonNum, { notify: false });
+    switchTab("kaiwa");
   });
 })();
