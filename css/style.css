@@ -189,82 +189,69 @@ body {
   font-weight: 800;
 }
 
-/* ---------- Lesson Switcher Bar (第15課〜第20課) ---------- */
+/* ---------- Lesson Switcher Bar (コンパクト・セレクトボックス形式) ---------- */
 .lesson-switcher {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.lesson-pill {
-  border: 1.5px solid var(--border);
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: 12px;
-  padding: 8px 10px;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.16s ease;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.lesson-pill:hover {
-  border-color: var(--primary);
-  transform: translateY(-1px);
-}
-
-.lesson-pill.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(42, 127, 86, 0.25);
-}
-
-body.mode-bunpo .lesson-pill.active {
-  box-shadow: 0 4px 12px rgba(43, 108, 176, 0.25);
-}
-
-.lesson-pill-top {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.78rem;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.lesson-select-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 320px;
+}
+
+.lesson-select-label {
+  font-size: 0.86rem;
   font-weight: 800;
-}
-
-.lesson-pill-zh {
-  font-size: 0.82rem;
-  font-weight: 700;
+  color: var(--primary-dark);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: 0.92;
 }
 
-.lesson-pill-stamp {
-  font-size: 0.7rem;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.07);
+.lesson-select-box {
+  flex: 1 1 240px;
+  max-width: 520px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 2px solid var(--primary-soft, #d1fae5);
+  background: #f0fdf4;
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
 }
 
-.lesson-pill.active .lesson-pill-stamp {
-  background: rgba(255, 255, 255, 0.24);
-  color: #fff;
+body.mode-bunpo .lesson-select-box {
+  border-color: #bfdbfe;
+  background: #eff6ff;
 }
 
-@media (max-width: 820px) {
-  .lesson-switcher {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.lesson-select-box:focus {
+  outline: none;
+  border-color: var(--primary);
 }
 
-@media (max-width: 480px) {
-  .lesson-switcher {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.lesson-nav-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .lesson-switcher { padding: 10px 12px; }
+  .lesson-select-box { width: 100%; max-width: none; }
 }
 
 /* ---------- Hero Banner ---------- */

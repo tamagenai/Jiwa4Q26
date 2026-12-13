@@ -125,20 +125,31 @@
   // ==================== 課セレクター（第15〜20課） ====================
   function renderLessonSwitcher() {
     const nav = document.getElementById("lessonSwitcher");
-    nav.innerHTML = LESSON_NUMS.map((num) => {
+    const curIdx = LESSON_NUMS.indexOf(currentLessonNum);
+    const hasPrev = curIdx > 0;
+    const hasNext = curIdx >= 0 && curIdx < LESSON_NUMS.length - 1;
+
+    const optionsHtml = LESSON_NUMS.map((num) => {
       const d = LESSONS[num];
       const st = num === currentLessonNum ? state : loadLessonState(num);
       const cnt = Object.values(st.stamps).filter(Boolean).length;
-      const isActive = num === currentLessonNum;
-      return `
-        <button type="button" class="lesson-pill ${isActive ? "active" : ""}" data-lesson="${num}" aria-current="${isActive ? "page" : "false"}">
-          <div class="lesson-pill-top">
-            <span>第${num}課</span>
-            <span class="lesson-pill-stamp">${cnt === 6 ? "★完了" : `${cnt}/6`}</span>
-          </div>
-          <div class="lesson-pill-zh zh">${escapeHtml(d.meta.titleZh)}</div>
-        </button>`;
+      const badge = cnt === 6 ? "★完了" : `${cnt}/6`;
+      const sel = num === currentLessonNum ? "selected" : "";
+      return `<option value="${num}" ${sel}>第${num}課：${escapeHtml(d.meta.titleZh)}［スタンプ ${badge}］</option>`;
     }).join("");
+
+    nav.innerHTML = `
+      <div class="lesson-select-group">
+        <label class="lesson-select-label" for="lessonSelectPicker">📚 学習課を選ぶ：</label>
+        <select id="lessonSelectPicker" class="lesson-select-box" aria-label="学習課を選択">
+          ${optionsHtml}
+        </select>
+      </div>
+      <div class="lesson-nav-btns">
+        <button type="button" class="btn btn-sm" data-lesson="${hasPrev ? LESSON_NUMS[curIdx - 1] : ""}" ${hasPrev ? "" : "disabled style=\"opacity:0.45;cursor:default;\""}>◀ 前の課</button>
+        <button type="button" class="btn btn-sm" data-lesson="${hasNext ? LESSON_NUMS[curIdx + 1] : ""}" ${hasNext ? "" : "disabled style=\"opacity:0.45;cursor:default;\""}>次の課 ▶</button>
+      </div>
+    `;
   }
 
   function loadLesson(num, opts = {}) {
@@ -1142,12 +1153,19 @@ ${draft}
 
   // ==================== イベント委譲（1回のみバインド） ====================
   function bindAllEventsOnce() {
-    // 課セレクター
-    document.getElementById("lessonSwitcher").addEventListener("click", (e) => {
+    // 課セレクター（セレクトボックス＋前後ボタン）
+    const switcherEl = document.getElementById("lessonSwitcher");
+    switcherEl.addEventListener("change", (e) => {
+      const sel = e.target.closest("#lessonSelectPicker");
+      if (!sel) return;
+      const num = Number(sel.value);
+      if (num && num !== currentLessonNum) loadLesson(num, { notify: true });
+    });
+    switcherEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-lesson]");
-      if (!btn) return;
+      if (!btn || btn.disabled) return;
       const num = Number(btn.dataset.lesson);
-      if (num !== currentLessonNum) loadLesson(num, { notify: true });
+      if (num && num !== currentLessonNum) loadLesson(num, { notify: true });
     });
 
     // ヘッダー
